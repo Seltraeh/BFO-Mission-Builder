@@ -9,7 +9,7 @@
    "name": "Start of Adventure",
    "zel": 900,
    "karma": 50,
-   "exp": 80,
+   "exp": 20,
    "energy_cost": 3,
    "stages": [
     {
@@ -422,90 +422,6 @@
        "karma_drop_count": 5,
        "treasure_chest_chance": 0,
        "treasure_drops": []
-      },
-      {
-       "id": 60142,
-       "name": "Mimic",
-       "unit_id": 60142,
-       "position": "56:277",
-       "hp": 1500,
-       "atk": 200,
-       "def": 300,
-       "ai_id": 1,
-       "act_min": 1,
-       "act_max": 1,
-       "wait": 5,
-       "unit_drop_id": 60142,
-       "unit_drop_level": 1,
-       "unit_drop_type": 0,
-       "unit_drop_chance": 20,
-       "zel_max_drop": 200,
-       "zel_drop_count": 5,
-       "karma_max_drop": 100,
-       "karma_drop_count": 5,
-       "treasure_chest_chance": 100,
-       "treasure_drops": [
-        {
-         "target_type": 4,
-         "target_id": "10200",
-         "weight": 10,
-         "amount": 1
-        },
-        {
-         "target_type": 4,
-         "target_id": "10201",
-         "weight": 10,
-         "amount": 1
-        },
-        {
-         "target_type": 4,
-         "target_id": "10202",
-         "weight": 10,
-         "amount": 1
-        },
-        {
-         "target_type": 4,
-         "target_id": "10205",
-         "weight": 10,
-         "amount": 1
-        },
-        {
-         "target_type": 4,
-         "target_id": "10300",
-         "weight": 10,
-         "amount": 1
-        },
-        {
-         "target_type": 4,
-         "target_id": "10301",
-         "weight": 10,
-         "amount": 1
-        },
-        {
-         "target_type": 4,
-         "target_id": "10601",
-         "weight": 10,
-         "amount": 1
-        },
-        {
-         "target_type": 4,
-         "target_id": "10602",
-         "weight": 10,
-         "amount": 1
-        },
-        {
-         "target_type": 4,
-         "target_id": "10603",
-         "weight": 10,
-         "amount": 1
-        },
-        {
-         "target_type": 4,
-         "target_id": "11006",
-         "weight": 10,
-         "amount": 1
-        }
-       ]
       }
      ]
     },
@@ -608,9 +524,9 @@
      "first_attack_rate": 0,
      "battle_monsters": [
       {
-       "id": 10030,
-       "name": "Burny",
-       "unit_id": 10030,
+       "id": 20030,
+       "name": "Squirty",
+       "unit_id": 20030,
        "position": "180:302",
        "hp": 1000,
        "atk": 300,
@@ -619,21 +535,82 @@
        "act_min": 1,
        "act_max": 1,
        "wait": 5,
-       "unit_drop_id": 0,
-       "unit_drop_level": 0,
+       "unit_drop_id": 20030,
+       "unit_drop_level": 1,
        "unit_drop_type": 1,
-       "unit_drop_chance": 0,
+       "unit_drop_chance": 50,
        "zel_max_drop": 10,
        "zel_drop_count": 5,
        "karma_max_drop": 8,
        "karma_drop_count": 5,
-       "treasure_chest_chance": 0,
-       "treasure_drops": []
+       "treasure_chest_chance": 50,
+       "treasure_drops": [
+        {
+         "target_type": 4,
+         "target_id": "10200",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10201",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10202",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10205",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10300",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10301",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10601",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10602",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10603",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "11006",
+         "weight": 10,
+         "amount": 1
+        }
+       ]
       },
       {
-       "id": 20030,
-       "name": "Squirty",
-       "unit_id": 20030,
+       "id": 10050,
+       "name": "Goblin",
+       "unit_id": 10050,
        "position": "120:248",
        "hp": 1000,
        "atk": 300,
@@ -642,39 +619,77 @@
        "act_min": 1,
        "act_max": 1,
        "wait": 5,
-       "unit_drop_id": 0,
-       "unit_drop_level": 0,
-       "unit_drop_type": 1,
-       "unit_drop_chance": 0,
+       "unit_drop_id": 10050,
+       "unit_drop_level": 1,
+       "unit_drop_type": 0,
+       "unit_drop_chance": 20,
        "zel_max_drop": 10,
        "zel_drop_count": 5,
        "karma_max_drop": 8,
        "karma_drop_count": 5,
-       "treasure_chest_chance": 0,
-       "treasure_drops": []
-      },
-      {
-       "id": 30030,
-       "name": "Mossy",
-       "unit_id": 30030,
-       "position": "96:352",
-       "hp": 1000,
-       "atk": 300,
-       "def": 100,
-       "ai_id": 1,
-       "act_min": 1,
-       "act_max": 1,
-       "wait": 5,
-       "unit_drop_id": 0,
-       "unit_drop_level": 0,
-       "unit_drop_type": 1,
-       "unit_drop_chance": 0,
-       "zel_max_drop": 10,
-       "zel_drop_count": 5,
-       "karma_max_drop": 8,
-       "karma_drop_count": 5,
-       "treasure_chest_chance": 0,
-       "treasure_drops": []
+       "treasure_chest_chance": 50,
+       "treasure_drops": [
+        {
+         "target_type": 4,
+         "target_id": "10200",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10201",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10202",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10205",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10300",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10301",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10601",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10602",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10603",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "11006",
+         "weight": 10,
+         "amount": 1
+        }
+       ]
       }
      ]
     },
@@ -683,9 +698,9 @@
      "first_attack_rate": 0,
      "battle_monsters": [
       {
-       "id": 20030,
-       "name": "Squirty",
-       "unit_id": 20030,
+       "id": 50030,
+       "name": "Glowy",
+       "unit_id": 50030,
        "position": "180:302",
        "hp": 1000,
        "atk": 300,
@@ -694,21 +709,82 @@
        "act_min": 1,
        "act_max": 1,
        "wait": 5,
-       "unit_drop_id": 0,
-       "unit_drop_level": 0,
-       "unit_drop_type": 1,
-       "unit_drop_chance": 0,
+       "unit_drop_id": 50030,
+       "unit_drop_level": 1,
+       "unit_drop_type": 0,
+       "unit_drop_chance": 10,
        "zel_max_drop": 10,
        "zel_drop_count": 5,
        "karma_max_drop": 8,
        "karma_drop_count": 5,
-       "treasure_chest_chance": 0,
-       "treasure_drops": []
+       "treasure_chest_chance": 50,
+       "treasure_drops": [
+        {
+         "target_type": 4,
+         "target_id": "10200",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10201",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10202",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10205",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10300",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10301",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10601",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10602",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10603",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "11006",
+         "weight": 10,
+         "amount": 1
+        }
+       ]
       },
       {
-       "id": 40030,
-       "name": "Sparky",
-       "unit_id": 40030,
+       "id": 10050,
+       "name": "Goblin",
+       "unit_id": 10050,
        "position": "120:248",
        "hp": 1000,
        "atk": 300,
@@ -717,10 +793,100 @@
        "act_min": 1,
        "act_max": 1,
        "wait": 5,
-       "unit_drop_id": 0,
-       "unit_drop_level": 0,
-       "unit_drop_type": 1,
-       "unit_drop_chance": 0,
+       "unit_drop_id": 10050,
+       "unit_drop_level": 1,
+       "unit_drop_type": 0,
+       "unit_drop_chance": 25,
+       "zel_max_drop": 10,
+       "zel_drop_count": 5,
+       "karma_max_drop": 8,
+       "karma_drop_count": 5,
+       "treasure_chest_chance": 25,
+       "treasure_drops": [
+        {
+         "target_type": 4,
+         "target_id": "10200",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10201",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10202",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10205",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10300",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10301",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10601",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10602",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10603",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "11006",
+         "weight": 10,
+         "amount": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "is_boss": false,
+     "first_attack_rate": 0,
+     "battle_monsters": [
+      {
+       "id": 20050,
+       "name": "Merman",
+       "unit_id": 20050,
+       "position": "180:302",
+       "hp": 1000,
+       "atk": 300,
+       "def": 100,
+       "ai_id": 1,
+       "act_min": 1,
+       "act_max": 1,
+       "wait": 5,
+       "unit_drop_id": 20050,
+       "unit_drop_level": 1,
+       "unit_drop_type": 0,
+       "unit_drop_chance": 10,
        "zel_max_drop": 10,
        "zel_drop_count": 5,
        "karma_max_drop": 8,
@@ -729,10 +895,10 @@
        "treasure_drops": []
       },
       {
-       "id": 30030,
-       "name": "Mossy",
-       "unit_id": 30030,
-       "position": "96:352",
+       "id": 10030,
+       "name": "Burny",
+       "unit_id": 10030,
+       "position": "120:248",
        "hp": 1000,
        "atk": 300,
        "def": 100,
@@ -740,10 +906,10 @@
        "act_min": 1,
        "act_max": 1,
        "wait": 5,
-       "unit_drop_id": 0,
-       "unit_drop_level": 0,
-       "unit_drop_type": 1,
-       "unit_drop_chance": 0,
+       "unit_drop_id": 10030,
+       "unit_drop_level": 1,
+       "unit_drop_type": 0,
+       "unit_drop_chance": 10,
        "zel_max_drop": 10,
        "zel_drop_count": 5,
        "karma_max_drop": 8,
@@ -777,15 +943,118 @@
        "zel_drop_count": 5,
        "karma_max_drop": 8,
        "karma_drop_count": 5,
-       "treasure_chest_chance": 0,
-       "treasure_drops": []
+       "treasure_chest_chance": 10,
+       "treasure_drops": [
+        {
+         "target_type": 1,
+         "weight": 10,
+         "amount": 500,
+         "target_id": ""
+        },
+        {
+         "target_type": 2,
+         "weight": 10,
+         "amount": 250,
+         "target_id": ""
+        }
+       ]
       },
       {
-       "id": 60030,
-       "name": "Gloomy",
-       "unit_id": 60030,
+       "id": 10050,
+       "name": "Goblin",
+       "unit_id": 10050,
        "position": "120:248",
        "hp": 1000,
+       "atk": 300,
+       "def": 100,
+       "ai_id": 1,
+       "act_min": 1,
+       "act_max": 1,
+       "wait": 5,
+       "unit_drop_id": 10050,
+       "unit_drop_level": 1,
+       "unit_drop_type": 0,
+       "unit_drop_chance": 10,
+       "zel_max_drop": 10,
+       "zel_drop_count": 5,
+       "karma_max_drop": 8,
+       "karma_drop_count": 5,
+       "treasure_chest_chance": 20,
+       "treasure_drops": [
+        {
+         "target_type": 4,
+         "target_id": "10200",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10201",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10202",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10205",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10300",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10301",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10601",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10602",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10603",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "11006",
+         "weight": 10,
+         "amount": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "is_boss": true,
+     "first_attack_rate": 0,
+     "battle_monsters": [
+      {
+       "id": 50031,
+       "name": "King Glowy",
+       "unit_id": 50031,
+       "position": "180:302",
+       "hp": 3300,
        "atk": 300,
        "def": 100,
        "ai_id": 1,
@@ -800,14 +1069,547 @@
        "zel_drop_count": 5,
        "karma_max_drop": 8,
        "karma_drop_count": 5,
-       "treasure_chest_chance": 0,
-       "treasure_drops": []
+       "treasure_chest_chance": 80,
+       "treasure_drops": [
+        {
+         "target_type": 1,
+         "weight": 10,
+         "amount": 500,
+         "target_id": ""
+        },
+        {
+         "target_type": 2,
+         "weight": 10,
+         "amount": 250,
+         "target_id": ""
+        },
+        {
+         "target_type": 4,
+         "target_id": "10200",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10201",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10202",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10205",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10300",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10301",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10601",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10602",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10603",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "11006",
+         "weight": 10,
+         "amount": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Guardians of the Prairie",
+   "zel": 400,
+   "karma": 0,
+   "exp": 29,
+   "energy_cost": 5,
+   "stages": [
+    {
+     "is_boss": false,
+     "first_attack_rate": 0,
+     "battle_monsters": [
+      {
+       "id": 20030,
+       "name": "Squirty",
+       "unit_id": 20030,
+       "position": "180:302",
+       "hp": 1000,
+       "atk": 300,
+       "def": 100,
+       "ai_id": 1,
+       "act_min": 1,
+       "act_max": 1,
+       "wait": 5,
+       "unit_drop_id": 20030,
+       "unit_drop_level": 1,
+       "unit_drop_type": 0,
+       "unit_drop_chance": 10,
+       "zel_max_drop": 10,
+       "zel_drop_count": 5,
+       "karma_max_drop": 8,
+       "karma_drop_count": 5,
+       "treasure_chest_chance": 20,
+       "treasure_drops": [
+        {
+         "target_type": 4,
+         "target_id": "10200",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10201",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10202",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10205",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10300",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10301",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10601",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10602",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10603",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "11006",
+         "weight": 10,
+         "amount": 1
+        }
+       ]
       },
       {
-       "id": 30030,
-       "name": "Mossy",
-       "unit_id": 30030,
-       "position": "96:352",
+       "id": 30050,
+       "name": "Mandragora",
+       "unit_id": 30050,
+       "position": "120:248",
+       "hp": 1000,
+       "atk": 300,
+       "def": 100,
+       "ai_id": 1,
+       "act_min": 1,
+       "act_max": 1,
+       "wait": 5,
+       "unit_drop_id": 30050,
+       "unit_drop_level": 1,
+       "unit_drop_type": 0,
+       "unit_drop_chance": 10,
+       "zel_max_drop": 10,
+       "zel_drop_count": 5,
+       "karma_max_drop": 8,
+       "karma_drop_count": 5,
+       "treasure_chest_chance": 10,
+       "treasure_drops": [
+        {
+         "target_type": 4,
+         "target_id": "10200",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10201",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10202",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10205",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10300",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10301",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10601",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10602",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10603",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "11006",
+         "weight": 10,
+         "amount": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "is_boss": false,
+     "first_attack_rate": 0,
+     "battle_monsters": [
+      {
+       "id": 60030,
+       "name": "Gloomy",
+       "unit_id": 60030,
+       "position": "180:302",
+       "hp": 1000,
+       "atk": 300,
+       "def": 100,
+       "ai_id": 1,
+       "act_min": 1,
+       "act_max": 1,
+       "wait": 5,
+       "unit_drop_id": 60030,
+       "unit_drop_level": 1,
+       "unit_drop_type": 0,
+       "unit_drop_chance": 10,
+       "zel_max_drop": 10,
+       "zel_drop_count": 5,
+       "karma_max_drop": 8,
+       "karma_drop_count": 5,
+       "treasure_chest_chance": 10,
+       "treasure_drops": [
+        {
+         "target_type": 4,
+         "target_id": "10200",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10201",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10202",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10205",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10300",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10301",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10601",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10602",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10603",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "11006",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 1,
+         "weight": 10,
+         "amount": 500,
+         "target_id": ""
+        },
+        {
+         "target_type": 2,
+         "weight": 10,
+         "amount": 250,
+         "target_id": ""
+        }
+       ]
+      },
+      {
+       "id": 40050,
+       "name": "Harpy",
+       "unit_id": 40050,
+       "position": "120:248",
+       "hp": 1000,
+       "atk": 300,
+       "def": 100,
+       "ai_id": 1,
+       "act_min": 1,
+       "act_max": 1,
+       "wait": 5,
+       "unit_drop_id": 40050,
+       "unit_drop_level": 1,
+       "unit_drop_type": 0,
+       "unit_drop_chance": 10,
+       "zel_max_drop": 10,
+       "zel_drop_count": 5,
+       "karma_max_drop": 8,
+       "karma_drop_count": 5,
+       "treasure_chest_chance": 10,
+       "treasure_drops": [
+        {
+         "target_type": 4,
+         "target_id": "10200",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10201",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10202",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10205",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10300",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10301",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10601",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10602",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10603",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "11006",
+         "weight": 10,
+         "amount": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "is_boss": false,
+     "first_attack_rate": 0,
+     "battle_monsters": [
+      {
+       "id": 30050,
+       "name": "Mandragora",
+       "unit_id": 30050,
+       "position": "180:302",
+       "hp": 1000,
+       "atk": 300,
+       "def": 100,
+       "ai_id": 1,
+       "act_min": 1,
+       "act_max": 1,
+       "wait": 5,
+       "unit_drop_id": 30050,
+       "unit_drop_level": 1,
+       "unit_drop_type": 0,
+       "unit_drop_chance": 10,
+       "zel_max_drop": 10,
+       "zel_drop_count": 5,
+       "karma_max_drop": 8,
+       "karma_drop_count": 5,
+       "treasure_chest_chance": 20,
+       "treasure_drops": [
+        {
+         "target_type": 4,
+         "target_id": "10200",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10201",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10202",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10205",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10300",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10301",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10601",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10602",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "10603",
+         "weight": 10,
+         "amount": 1
+        },
+        {
+         "target_type": 4,
+         "target_id": "11006",
+         "weight": 10,
+         "amount": 1
+        }
+       ]
+      },
+      {
+       "id": 10030,
+       "name": "Burny",
+       "unit_id": 10030,
+       "position": "120:248",
        "hp": 1000,
        "atk": 300,
        "def": 100,
@@ -833,9 +1635,9 @@
      "first_attack_rate": 0,
      "battle_monsters": [
       {
-       "id": 20050,
-       "name": "Merman",
-       "unit_id": 20050,
+       "id": 60030,
+       "name": "Gloomy",
+       "unit_id": 60030,
        "position": "180:302",
        "hp": 1000,
        "atk": 300,
@@ -856,9 +1658,61 @@
        "treasure_drops": []
       },
       {
-       "id": 10050,
-       "name": "Goblin",
-       "unit_id": 10050,
+       "id": 40050,
+       "name": "Harpy",
+       "unit_id": 40050,
+       "position": "120:248",
+       "hp": 1000,
+       "atk": 300,
+       "def": 100,
+       "ai_id": 1,
+       "act_min": 1,
+       "act_max": 1,
+       "wait": 5,
+       "unit_drop_id": 0,
+       "unit_drop_level": 0,
+       "unit_drop_type": 1,
+       "unit_drop_chance": 0,
+       "zel_max_drop": 10,
+       "zel_drop_count": 5,
+       "karma_max_drop": 8,
+       "karma_drop_count": 5,
+       "treasure_chest_chance": 0,
+       "treasure_drops": []
+      }
+     ]
+    },
+    {
+     "is_boss": false,
+     "first_attack_rate": 0,
+     "battle_monsters": [
+      {
+       "id": 20030,
+       "name": "Squirty",
+       "unit_id": 20030,
+       "position": "180:302",
+       "hp": 1000,
+       "atk": 300,
+       "def": 100,
+       "ai_id": 1,
+       "act_min": 1,
+       "act_max": 1,
+       "wait": 5,
+       "unit_drop_id": 0,
+       "unit_drop_level": 0,
+       "unit_drop_type": 1,
+       "unit_drop_chance": 0,
+       "zel_max_drop": 10,
+       "zel_drop_count": 5,
+       "karma_max_drop": 8,
+       "karma_drop_count": 5,
+       "treasure_chest_chance": 0,
+       "treasure_drops": []
+      },
+      {
+       "id": 30050,
+       "name": "Mandragora",
+       "unit_id": 30050,
        "position": "120:248",
        "hp": 1000,
        "atk": 300,
@@ -882,14 +1736,14 @@
     },
     {
      "is_boss": true,
-     "first_attack_rate": 100,
+     "first_attack_rate": 0,
      "battle_monsters": [
       {
-       "id": 50031,
-       "name": "King Glowy",
-       "unit_id": 50031,
+       "id": 60031,
+       "name": "King Gloomy",
+       "unit_id": 60031,
        "position": "180:302",
-       "hp": 3300,
+       "hp": 4000,
        "atk": 300,
        "def": 100,
        "ai_id": 1,

@@ -120,6 +120,27 @@ stats/AI/drops for this fight."
 | `amount` | uint | Zel/karma amount, crystal count, or item count. |
 | `target_id` | string | Item id when `target_type=4`; empty otherwise. |
 
+### Editor defaults for a new enemy
+
+Placing an enemy fills the drop fields with the game's common case rather than
+zeroes, so the usual enemy needs no drop editing at all. All of it is one
+control away from being changed or cleared.
+
+| Field | Default | Why |
+|---|---|---|
+| `unit_drop_id` | **the enemy's own `unit_id`** | Nearly every Grand Gaia monster dropped itself; a different unit is the exception. |
+| `unit_drop_level` | `1` | Level 0 reaches the client as a broken record (§8 rule). |
+| `unit_drop_type` | `0` — random | The server rolls the personality per mission start against `F_UNIT_TYPE_MST`'s own rates, so an author never hardcodes a variant. |
+| `unit_drop_chance` | `10` % | |
+| `treasure_chest_chance` | `10` % | |
+| `treasure_drops` | the **area's whole material table** + a zel and a karma row | From `/api/default-drops` (§7.1), cached per mission so placing an enemy stays instant. The coin rows go in even when the area has no recorded materials, so a chest that can open is never empty. |
+
+**Bosses get the chest but no unit drop** (`unit_drop_id`/`level`/`chance` all
+`0`): a boss was the mission's objective, not something farmed off it. This
+applies to an enemy placed into a wave already flagged `is_boss`, and to every
+enemy in a boss wave built from a template. The capturable bosses that did
+exist are the exception an author sets deliberately.
+
 ---
 
 ## 5. AI (`AiRecord`) — reusable enemy behavior
@@ -289,6 +310,14 @@ the regular waves were never recorded anywhere and remain the author's job. So
 dialog. It fills `energy_cost`/`exp` only when they are still zero, so it never
 overwrites a value you set.
 
+**Wave lay-out on "+ From MST".** Picking a mission from the game data creates
+its waves immediately: `battle_count` of them (the MST's own number), with the
+last one built from the template when one exists. The regular waves are created
+**empty on purpose** — nothing preserved which monsters they held, so filling
+them would be invention. What you get is the right *shape*: the correct number
+of waves and the boss where the boss belongs, with the validation list naming
+each wave still waiting on enemies.
+
 | Route | Returns |
 |---|---|
 | `/api/mission-template?mission=<id>` | that mission's quest, monsters (with names), drops, energy/battles/exp |
@@ -337,6 +366,17 @@ is no MST to recover it from (the client MSTs hold unit visuals/stats, not missi
 - **Enemy special skills / BB** (`Action.type = "skill"`): dev's `Action` carries `unknown_*` args that
   likely hold the skill id; not modelled in the editor yet. Attack-only enemies don't need it.
 - Full **6-slot** position layout (mission-10 only shows ≤3/wave).
+
+**Parked — mimics (`🎁 Mimic` preset removed 2026-08-13).** The editor briefly shipped a preset that
+authored a mimic as *an enemy that drops itself*, i.e. a capture chance. That is not what a mimic is.
+In the original game a mimic **replaces a treasure chest**: the chest you would have opened becomes a
+shaking chest that fights you. The mechanic therefore lives on the *chest*, not on a monster in the
+wave line-up — so it needs a field our archive model does not have, and nothing in the captured
+`MissionStart` response shows where it would go. Rather than ship an approximation that authors would
+have to unlearn, the preset is gone until the binary says how chest→mimic substitution is encoded
+(same `tools/ida` readparam workflow as the AI grammar above). **This blocks nothing:** a mission
+creator does not need mimics, and the units themselves (60142 Mimic, 60143 Bat Mimic, 60224 Metal
+Mimic) are in the palette like any other monster for anyone who wants to place one by hand.
 
 **Encoder note (not an authoring-model concern):** dev's `encodeUnitDrop` emits
 `"{monsterIdx}:0:{id}:{lvl}:{type}"` but the real capture shows `"{monsterIdx}:25:{id}:{lvl}:{type}"`

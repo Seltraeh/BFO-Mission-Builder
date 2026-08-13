@@ -23,10 +23,19 @@ const S = {
   ei: -1,               // selected enemy index
   dirty: false,
   template: null,      // cached /api/mission-template for the current mission
+  areaDrops: null,     // cached /api/default-drops for the current mission
   scopeTouched: false, // user picked a palette scope by hand for this mission
   aiIndex: -1,          // AI being edited in the AI builder
   aiDirty: false,
 };
+
+// What a freshly placed enemy starts with.  These are the game's common case
+// rather than zeroes, so the usual enemy needs no drop editing at all — see
+// makeEnemy() and defaultTreasure().
+const DEFAULT_UNIT_DROP_CHANCE = 10;   // %
+const DEFAULT_CHEST_CHANCE = 10;       // %
+const DEFAULT_ZEL_REWARD = 500;
+const DEFAULT_KARMA_REWARD = 250;
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, html) => {
@@ -97,6 +106,9 @@ function selectMission(i) {
   renderMissionList(); renderHeader(); renderStages(); renderCanvas();
   renderEnemyInspector(); renderValidation();
   S.template = null; S.scopeTouched = false; showTemplateNote();
+  // Warm the area's material table now, so adding an enemy can fill its chest
+  // without waiting on a round trip.
+  ensureAreaDrops();
 }
 
 // ---------------------------------------------------------------------------
@@ -145,25 +157,57 @@ async function newFromMst() {
         ${m.authored ? '<span class="tag">authored</span>' : ""}`;
       return row;
     },
-    onPick: (m) => {
+    onPick: async (m) => {
       const existing = S.missions.findIndex((x) => x.id === m.id);
       if (existing >= 0) {
         selectMission(existing);
         flash(`Mission ${m.id} is already in the archive — selected it.`);
         return;
       }
-      S.missions.push({
+      const mission = {
         id: m.id, name: m.name,
         zel: m.zel || 0, karma: m.karma || 0, exp: m.exp || 0,
         energy_cost: m.energy || 0,
-        stages: [],   // deliberately empty: the warning tells you to add waves
-      });
+        stages: [],   // filled below from the MST's own wave count
+      };
+      S.missions.push(mission);
       markDirty();
       renderMissionList();
       selectMission(S.missions.length - 1);
       flash(`Created mission ${m.id} “${m.name}” from the MST.`);
+      flash(await prefillWaves(mission, m.battles));
     },
   });
+}
+
+// The MST already knows how many waves a mission had, and the wiki often knows
+// what its boss wave was.  Laying both out on creation saves clicking "+ Add
+// wave" five times and "⤓ Original line-up" once, for every mission authored.
+//
+// The regular waves are created EMPTY on purpose: nothing preserved which
+// monsters they held, so filling them would be invention.  What you get is the
+// right SHAPE — the correct number of waves, the boss where the boss belongs —
+// and the validation list then names each wave still waiting on enemies.
+async function prefillWaves(mission, battles) {
+  let boss = null;
+  try { boss = await fetchTemplate(mission.id); } catch (e) { boss = null; }
+  if (boss && !(boss.monsters || []).length) boss = null;
+  await ensureAreaDrops();          // so the boss wave's chests are filled
+  if (mission !== cur()) return `Created mission ${mission.id}.`;
+
+  const total = Math.max(battles || 0, 1);
+  const plain = boss ? total - 1 : total;
+  for (let i = 0; i < plain; i++) {
+    mission.stages.push({ is_boss: false, first_attack_rate: 0, battle_monsters: [] });
+  }
+  if (boss) mission.stages.push(bossStage(boss));
+
+  S.si = 0; S.ei = -1;
+  markDirty();
+  renderMissionList(); renderStages(); renderCanvas(); renderEnemyInspector();
+  return boss
+    ? `Laid out ${total} wave(s) — the “${boss.quest}” boss wave is built; the rest are yours to fill.`
+    : `Laid out ${total} empty wave(s) — no original line-up recorded for this mission.`;
 }
 
 // The search box matches the picker's generic {id, name}; missions also want
@@ -501,43 +545,79 @@ function pickItem(onPick) {
 }
 
 // ---------------------------------------------------------------------------
-// Mimics
+// New-enemy defaults
 //
-// In the original game a treasure chest can turn out to be a mimic you fight
-// and may capture.  Our archive has no "chest becomes an enemy" field, so a
-// mimic is authored as what it actually is: an enemy whose unit drop is
-// ITSELF, i.e. a capture chance.  Same player-facing outcome — fight a mimic,
-// maybe take it home — with no invented wire mechanic.
+// A newly placed enemy arrives configured the way the original game's enemies
+// usually were, not zeroed:
 //
-// Ids are the wiki's mimic units, all Dark, all max level 1.
-const MIMICS = [
-  { unit_id: 60142, label: "Mimic", hp: 1500, capture: 20 },
-  { unit_id: 60143, label: "Bat Mimic", hp: 3000, capture: 15 },
-  { unit_id: 60224, label: "Metal Mimic", hp: 5000, capture: 10 },
-];
-
-function addMimic(preset) {
-  const st = curStage();
-  if (!st) { alert("Create/select a wave first."); return; }
-  if (st.battle_monsters.length >= S.meta.limits.maxMonstersPerStage) {
-    alert(`A wave can hold at most ${S.meta.limits.maxMonstersPerStage} enemies.`); return;
-  }
-  const u = S.unitsById.get(preset.unit_id);
-  st.battle_monsters.push({
-    id: preset.unit_id, name: u ? u.name : preset.label, unit_id: preset.unit_id,
-    position: nextSlot(st),
-    hp: preset.hp, atk: 200, def: 300,
+//   * it drops ITSELF, at 10%, level 1, with a RANDOM personality type (0 —
+//     the server rolls it per mission start against F_UNIT_TYPE_MST's own
+//     appearance rates, so replaying can award a different variant);
+//   * it guards a 10% treasure chest holding everything its area drops, plus
+//     the usual zel and karma rows.
+//
+// A BOSS gets the chest but no unit drop: a boss was the mission's objective,
+// not something farmed off it, and the few that were capturable are the
+// exception an author sets deliberately.  Every one of these is one control in
+// the inspector away from being changed or cleared.
+// ---------------------------------------------------------------------------
+function makeEnemy({ id, unitId, name, hp, position, isBoss }) {
+  const drops = !isBoss;
+  return {
+    id, name, unit_id: unitId, position,
+    hp, atk: 300, def: 100,
     ai_id: S.ais.length ? S.ais[0].id : 1, act_min: 1, act_max: 1, wait: 5,
-    // The capture: it drops itself, at level 1, with a random variant.
-    unit_drop_id: preset.unit_id, unit_drop_level: 1, unit_drop_type: 0,
-    unit_drop_chance: preset.capture,
-    zel_max_drop: 200, zel_drop_count: 5, karma_max_drop: 100, karma_drop_count: 5,
-    // Mimics guard loot: give it the area's materials so it is worth fighting.
-    treasure_chest_chance: 100, treasure_drops: [],
+    unit_drop_id: drops ? unitId : 0,
+    unit_drop_level: drops ? 1 : 0,
+    unit_drop_type: 0,
+    unit_drop_chance: drops ? DEFAULT_UNIT_DROP_CHANCE : 0,
+    zel_max_drop: 10, zel_drop_count: 5, karma_max_drop: 8, karma_drop_count: 5,
+    treasure_chest_chance: DEFAULT_CHEST_CHANCE,
+    treasure_drops: defaultTreasure(),
+  };
+}
+
+// The area's material table, cached per mission.  Fetched when a mission is
+// selected so placing an enemy stays instant; callers that arrive while that
+// request is still open share it instead of firing their own.
+let _dropsInFlight = null;   // { mission_id, promise }
+
+async function ensureAreaDrops() {
+  const m = cur();
+  if (!m) return null;
+  if (S.areaDrops && S.areaDrops.mission_id === m.id) return S.areaDrops;
+  if (_dropsInFlight && _dropsInFlight.mission_id === m.id) return _dropsInFlight.promise;
+  const promise = (async () => {
+    let res;
+    try { res = await api.get(`/api/default-drops?mission=${encodeURIComponent(m.id)}`); }
+    catch (e) { res = { items: [], note: "area lookup failed: " + e.message }; }
+    // The selection can move while the request is open; only cache a result
+    // that still belongs to the mission on screen.
+    if (cur() !== m) return null;
+    S.areaDrops = { mission_id: m.id, area: res.area || "",
+                    items: res.items || [], note: res.note || "" };
+    return S.areaDrops;
+  })();
+  _dropsInFlight = { mission_id: m.id, promise };
+  promise.finally(() => {
+    if (_dropsInFlight && _dropsInFlight.promise === promise) _dropsInFlight = null;
   });
-  S.ei = st.battle_monsters.length - 1;
-  markDirty(); renderStages(); renderCanvas(); renderEnemyInspector();
-  flash(`Added ${u ? u.name : preset.label} — ${preset.capture}% capture. Use “⤓ Area drops” to fill its chest.`);
+  return promise;
+}
+
+// The chest contents a new enemy starts with.  The coin rows go in even when
+// the area has no recorded materials (or the lookup has not landed yet), so a
+// chest that can open is never empty — which is a validation warning.
+function defaultTreasure() {
+  const m = cur();
+  const ad = m && S.areaDrops && S.areaDrops.mission_id === m.id ? S.areaDrops : null;
+  const rows = (ad ? ad.items : []).map((it) => ({
+    target_type: 4, target_id: String(it.target_id),
+    weight: it.weight, amount: it.amount,
+  }));
+  rows.push({ target_type: 1, weight: 10, amount: DEFAULT_ZEL_REWARD, target_id: "" });
+  rows.push({ target_type: 2, weight: 10, amount: DEFAULT_KARMA_REWARD, target_id: "" });
+  return rows;
 }
 
 function nextSlot(st) {
@@ -549,20 +629,19 @@ function nextSlot(st) {
   return `${Math.round((f.xMin + f.xMax) / 2)}:${Math.round((f.yMin + f.yMax) / 2)}`;
 }
 
-function addEnemy(u) {
+async function addEnemy(u) {
+  // Await the area table BEFORE reading the stage, so everything below runs
+  // against the wave that is actually on screen when the enemy lands.
+  await ensureAreaDrops();
   const st = curStage();
   if (!st) { alert("Create/select a wave first."); return; }
   if (st.battle_monsters.length >= S.meta.limits.maxMonstersPerStage) {
     alert(`A wave can hold at most ${S.meta.limits.maxMonstersPerStage} enemies.`); return;
   }
-  st.battle_monsters.push({
-    id: u.id, name: u.name, unit_id: u.id, position: nextSlot(st),
-    hp: 1000, atk: 300, def: 100,
-    ai_id: S.ais.length ? S.ais[0].id : 1, act_min: 1, act_max: 1, wait: 5,
-    unit_drop_id: 0, unit_drop_level: 0, unit_drop_type: 1, unit_drop_chance: 0,
-    zel_max_drop: 10, zel_drop_count: 5, karma_max_drop: 8, karma_drop_count: 5,
-    treasure_chest_chance: 0, treasure_drops: [],
-  });
+  st.battle_monsters.push(makeEnemy({
+    id: u.id, unitId: u.id, name: u.name, hp: 1000,
+    position: nextSlot(st), isBoss: st.is_boss,
+  }));
   S.ei = st.battle_monsters.length - 1; markDirty();
   renderStages(); renderCanvas(); renderEnemyInspector();
 }
@@ -623,7 +702,7 @@ function renderEnemyInspector() {
     b.onclick = () => pickUnit((picked) => {
       m.unit_drop_id = picked.id;
       if (!m.unit_drop_level) m.unit_drop_level = 1;   // never leave it at 0
-      if (!m.unit_drop_chance) m.unit_drop_chance = 10;
+      if (!m.unit_drop_chance) m.unit_drop_chance = DEFAULT_UNIT_DROP_CHANCE;
       markDirty(); renderEnemyInspector();
     });
     wrap.appendChild(b); box.appendChild(wrap);
@@ -682,9 +761,9 @@ function renderTreasureTable(box, m) {
   const bGold = el("button", "btn tiny ghost", "+ Zel/Karma");
   bGold.title = "Add the usual coin rewards alongside the materials";
   bGold.onclick = () => {
-    m.treasure_drops.push({ target_type: 1, weight: 10, amount: 500, target_id: "" });
-    m.treasure_drops.push({ target_type: 2, weight: 10, amount: 250, target_id: "" });
-    if (!m.treasure_chest_chance) m.treasure_chest_chance = 100;
+    m.treasure_drops.push({ target_type: 1, weight: 10, amount: DEFAULT_ZEL_REWARD, target_id: "" });
+    m.treasure_drops.push({ target_type: 2, weight: 10, amount: DEFAULT_KARMA_REWARD, target_id: "" });
+    if (!m.treasure_chest_chance) m.treasure_chest_chance = DEFAULT_CHEST_CHANCE;
     markDirty(); renderEnemyInspector();
   };
   btns.append(bAdd, bDef, bGold);
@@ -756,13 +835,35 @@ function renderTreasureTable(box, m) {
 // This builds that wave rather than the whole mission — the regular waves were
 // never recorded anywhere, and inventing them would be fabrication.
 // ---------------------------------------------------------------------------
+// Throws on a transport failure; resolves to null when the mission simply has
+// no recorded line-up.  Callers distinguish the two.
+async function fetchTemplate(missionId) {
+  const t = await api.get(`/api/mission-template?mission=${encodeURIComponent(missionId)}`);
+  return t && t.mission_id ? t : null;
+}
+
+// The boss wave the wiki preserved, as a stage ready to push.
+function bossStage(t) {
+  return {
+    is_boss: true, first_attack_rate: 0,
+    battle_monsters: t.monsters.slice(0, S.meta.limits.maxMonstersPerStage)
+      .map((x, i) => makeEnemy({
+        id: x.unit_id, unitId: x.unit_id, name: x.name || `Unit ${x.unit_id}`,
+        hp: x.hp || 1000,
+        position: (S.meta.slots[i] ? `${S.meta.slots[i].x}:${S.meta.slots[i].y}`
+                                   : `${180 - i * 30}:${302 + i * 20}`),
+        isBoss: true,
+      })),
+  };
+}
+
 async function showTemplateNote() {
   const note = $("templateNote");
   const m = cur();
   if (!m) { note.classList.add("hidden"); return; }
   try {
-    const t = await api.get(`/api/mission-template?mission=${encodeURIComponent(m.id)}`);
-    if (!t || !t.mission_id) {
+    const t = await fetchTemplate(m.id);
+    if (!t) {
       S.template = null; refreshScopeOptions(); renderPalette();
       note.className = "template-note muted";
       note.textContent = `No original line-up recorded for mission ${m.id}.`;
@@ -787,10 +888,10 @@ async function applyTemplate() {
   if (!m) return;
   let t = S.template;
   if (!t || t.mission_id !== m.id) {
-    try { t = await api.get(`/api/mission-template?mission=${encodeURIComponent(m.id)}`); }
+    try { t = await fetchTemplate(m.id); }
     catch (e) { alert("Template lookup failed:\n" + e.message); return; }
   }
-  if (!t || !t.mission_id || !(t.monsters || []).length) {
+  if (!t || !(t.monsters || []).length) {
     flash(`No original line-up recorded for mission ${m.id}.`);
     return;
   }
@@ -801,21 +902,9 @@ async function applyTemplate() {
       `The wiki records only the boss wave — the regular waves are not preserved ` +
       `anywhere and are left for you to author.`)) return;
 
-  const stage = {
-    is_boss: true, first_attack_rate: 0,
-    battle_monsters: t.monsters.slice(0, S.meta.limits.maxMonstersPerStage)
-      .map((x, i) => ({
-        id: x.unit_id, name: x.name || `Unit ${x.unit_id}`, unit_id: x.unit_id,
-        position: (S.meta.slots[i] ? `${S.meta.slots[i].x}:${S.meta.slots[i].y}`
-                                   : `${180 - i * 30}:${302 + i * 20}`),
-        hp: x.hp || 1000, atk: 300, def: 100,
-        ai_id: S.ais.length ? S.ais[0].id : 1, act_min: 1, act_max: 1, wait: 5,
-        unit_drop_id: 0, unit_drop_level: 0, unit_drop_type: 1, unit_drop_chance: 0,
-        zel_max_drop: 10, zel_drop_count: 5, karma_max_drop: 8, karma_drop_count: 5,
-        treasure_chest_chance: 0, treasure_drops: [],
-      })),
-  };
-  m.stages.push(stage);
+  await ensureAreaDrops();          // so the boss's chest comes filled
+  if (cur() !== m) return;
+  m.stages.push(bossStage(t));
   S.si = m.stages.length - 1; S.ei = 0;
   // Rewards are authoritative in the MST; only fill what is still at zero so a
   // template never overwrites values the author already set.
@@ -827,33 +916,28 @@ async function applyTemplate() {
 }
 
 async function applyAreaDefaults(m) {
-  const mission = cur();
-  if (!mission) return;
-  try {
-    const res = await api.get(`/api/default-drops?mission=${encodeURIComponent(mission.id)}`);
-    if (!res.items || !res.items.length) {
-      flash(res.note || "No drop data for this mission's area.");
-      return;
-    }
-    const have = new Set(m.treasure_drops
-      .filter((d) => Number(d.target_type) === 4).map((d) => String(d.target_id)));
-    let added = 0;
-    for (const it of res.items) {
-      if (have.has(String(it.target_id))) continue;   // never duplicate an entry
-      m.treasure_drops.push({
-        target_type: 4, target_id: String(it.target_id),
-        weight: it.weight, amount: it.amount,
-      });
-      added++;
-    }
-    if (m.treasure_chest_chance === 0) m.treasure_chest_chance = 100;
-    markDirty(); renderEnemyInspector();
-    flash(added
-      ? `Added ${added} material${added === 1 ? "" : "s"} from ${res.area || "this area"}.`
-      : `Already has every material ${res.area || "this area"} drops.`);
-  } catch (e) {
-    alert("Could not load area defaults:\n" + e.message);
+  const ad = await ensureAreaDrops();
+  if (!ad) return;
+  if (!ad.items.length) {
+    flash(ad.note || "No drop data for this mission's area.");
+    return;
   }
+  const have = new Set(m.treasure_drops
+    .filter((d) => Number(d.target_type) === 4).map((d) => String(d.target_id)));
+  let added = 0;
+  for (const it of ad.items) {
+    if (have.has(String(it.target_id))) continue;   // never duplicate an entry
+    m.treasure_drops.push({
+      target_type: 4, target_id: String(it.target_id),
+      weight: it.weight, amount: it.amount,
+    });
+    added++;
+  }
+  if (m.treasure_chest_chance === 0) m.treasure_chest_chance = DEFAULT_CHEST_CHANCE;
+  markDirty(); renderEnemyInspector();
+  flash(added
+    ? `Added ${added} material${added === 1 ? "" : "s"} from ${ad.area || "this area"}.`
+    : `Already has every material ${ad.area || "this area"} drops.`);
 }
 
 function typeSelect(box, label, val, options, onchange) {
@@ -1197,20 +1281,6 @@ function wire() {
   $("btnAddStage").onclick = addStage;
   $("btnTemplate").onclick = applyTemplate;
   $("btnFromMst").onclick = newFromMst;
-  $("btnMimic").onclick = () => openPicker({
-    title: "Add a mimic",
-    rows: MIMICS.map((x) => ({ id: x.unit_id, name: x.label, preset: x })),
-    placeholder: "Mimic type…",
-    render: (r) => {
-      const u = S.unitsById.get(r.id);
-      const row = el("div", "unit pickrow");
-      row.innerHTML = `<span class="uname">${escapeHtml(u ? u.name : r.name)}</span>
-        <span class="mrow-meta">${r.preset.hp} HP · ${r.preset.capture}% capture</span>
-        <span class="uid">#${r.id}</span>`;
-      return row;
-    },
-    onPick: (r) => addMimic(r.preset),
-  });
   $("btnSave").onclick = save;
   $("btnTest").onclick = testInGame;
   $("btnReload").onclick = () => { if (!S.dirty || confirm("Discard unsaved changes and reload?")) boot(); };

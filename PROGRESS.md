@@ -4,7 +4,7 @@
 
 | Metric | Count |
 |---|---:|
-| Missions authored | **4** |
+| Missions authored | **5** |
 | Missions in the game | 3432 |
 | Dungeons started | 2 of 1540 |
 | Contribution files | 2 |
@@ -14,6 +14,6 @@
 | Subsystem | Area | Dungeon | Authored | In game |
 |---|---|---|---:|---:|
 | Grand Gaia | Mistral | Mistral 1 | 2 | 2 |
-| Grand Gaia | Mistral | Adventurer's Prairie | 2 | 3 |
+| Grand Gaia | Mistral | Adventurer's Prairie | 3 | 3 |
 
 Everything not listed above is unclaimed — pick a dungeon and open a PR.  See CONTRIBUTING.md.

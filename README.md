@@ -24,14 +24,17 @@ and no copy of the game server needed.
 * **Every unit (2291) and item (1668)**, by name — searchable, filterable by
   element and rarity.
 * **Every mission in the game (3432)**, across Grand Gaia, Vortex, Trial,
-  Frontier Gate/Hunter, Grand Quest and events. Pick one and its id, name and
-  rewards are filled in from the game's own data.
+  Frontier Gate/Hunter, Grand Quest and events. Pick one and its id, name,
+  rewards and **wave count** are filled in from the game's own data — including
+  the boss wave, built with the right units and HP wherever that line-up
+  survived. The regular waves are laid out empty, because what they held was
+  never recorded and guessing it would be fabrication.
 * **Curated monster rosters.** Selecting a mission narrows the palette to the
   monsters that dungeon actually used — 10 units instead of 2291.
-* **The original boss line-ups** where they survived: one click builds the boss
-  wave with the right units and HP.
-* **Area drop tables.** One click fills a treasure chest with the materials
-  that area really dropped.
+* **Drops that start filled in.** An enemy you place drops itself at 10% with a
+  random personality type, and guards a 10% chest holding everything its area
+  really dropped, plus zel and karma. Bosses get the chest but no unit drop.
+  All of it is one control away from being changed or cleared.
 * **Live validation** that flags a mission with no waves, a drop that can fire
   at level 0, an item reward with no item, and other things the server would
   choke on.

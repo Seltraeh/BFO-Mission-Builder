@@ -252,4 +252,3 @@ input:focus, select:focus { outline: none; border-color: var(--accent); }
 .pick-list .tag { font-size: 9px; color: var(--ok); border: 1px solid var(--line);
   border-radius: 8px; padding: 0 5px; }
 .pick-list .unit.already { opacity: .65; }
-.preset-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
